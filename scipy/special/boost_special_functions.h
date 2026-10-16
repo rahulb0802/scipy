@@ -2025,6 +2025,46 @@ nbinom_cdf_double(double x, double r, double p)
     return nbinom_cdf_wrap(x, r, p);
 }
 
+template<typename Real>
+Real
+poisson_logpmf_wrap(const Real k, const Real mu)
+{
+    if (!std::isfinite(k) || std::isnan(mu) || (mu < 0)) {
+        return NAN;
+    }
+    // Boost returns log(pdf) at k = 0, which underflows to -inf for large mu,
+    // and NaN for mu = 0, so handle both cases here.
+    if (k == 0) {
+        return -mu;
+    }
+    if (mu == 0) {
+        return (k > 0) ? -INFINITY : NAN;
+    }
+    Real y;
+    try {
+        y = boost::math::logpdf(
+            boost::math::poisson_distribution<Real, StatsPolicy>(mu), k);
+    } catch (...) {
+        // e.g. the Stirling series overflows the Bernoulli number table
+        // for k near the largest finite value
+        sf_error("_poisson_logpmf", SF_ERROR_NO_RESULT, NULL);
+        y = NAN;
+    }
+    return y;
+}
+
+float
+poisson_logpmf_float(float k, float mu)
+{
+    return poisson_logpmf_wrap(k, mu);
+}
+
+double
+poisson_logpmf_double(double k, double mu)
+{
+    return poisson_logpmf_wrap(k, mu);
+}
+
 // Neg. binomial distribution quantile is wrapped once
 // for special.nbdtrik
 // and once for stats due to different rounding policies

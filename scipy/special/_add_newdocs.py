@@ -6290,6 +6290,26 @@ add_newdoc(
     """)
 
 add_newdoc(
+    "_poisson_logpmf",
+    """
+    _poisson_logpmf(k, mu)
+
+    Logarithm of the probability mass function of Poisson distribution.
+
+    Parameters
+    ----------
+    k : array_like
+        Real-valued
+    mu : array_like
+        Nonnegative, real-valued parameter
+
+    Returns
+    -------
+    scalar or ndarray
+
+    """)
+
+add_newdoc(
     "_nbinom_cdf",
     """
     _nbinom_cdf(x, r, p)

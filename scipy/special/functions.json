@@ -721,6 +721,12 @@
             "nbinom_cdf_double": "ddd->d"
         }
     },
+    "_poisson_logpmf": {
+        "boost_special_functions.h++": {
+            "poisson_logpmf_float": "ff->f",
+            "poisson_logpmf_double": "dd->d"
+        }
+    },
     "_nbinom_ppf": {
         "boost_special_functions.h++": {
             "nbinom_ppf_float": "fff->f",
