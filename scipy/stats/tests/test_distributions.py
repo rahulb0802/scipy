@@ -3123,8 +3123,8 @@ class TestPoisson:
         (1300000, 1000000, -41081.501683746894),
         (8e7, 1e8, -2148525.91257035),
         (105e9, 1e10, -151894402015.7727),
-        (8e14, 1e15, -21485158948650.273), # |v| > 0.1 boundary
-        (12e14, 1e15, -18785868152763.832),  # |v| < 0.1 boundary
+        (8e14, 1e15, -21485158948650.273),  # k below mu
+        (12e14, 1e15, -18785868152763.832),  # k above mu
         (1e16, 1e16, -19.339619277157038)]) # old formula returns 0.0 here
     def test_logpmf_accuracy_vs_reference(self, k, mu, expected):
         # reference values computed with mpmath at 1000 digits of precision
